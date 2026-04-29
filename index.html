@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Disintermediation — Partner Actions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink:        #D9008D;
+    --pink-dark:   #B30074;
+    --pink-light:  #FFE5F6;
+    --pink-soft:   #FFB2E4;
+    --secondary:   #443152;
+    --neutral-900: #161021;
+    --neutral-700: #665E75;
+    --neutral-500: #A7A1B2;
+    --neutral-300: #D7D3E0;
+    --neutral-100: #F1EDF7;
+    --white:       #FAF9FC;
+    --positive:    #008043;
+    --positive-bg: #E1FAED;
+    --negative:    #E01E00;
+    --negative-bg: #FFE9E5;
+    --warning:     #FF8000;
+    --warning-bg:  #FFE6CC;
+    --info:        #6D17CE;
+    --info-bg:     #F1E5FF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--neutral-900); font-size: 13.5px; line-height: 1.4; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 24px 28px 32px; }
+  /* Two-column body for landscape efficiency */
+  .body-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 22px; align-items: start; }
+  .body-grid > section { margin-bottom: 0; }
+  .right-col { display: flex; flex-direction: column; gap: 16px; }
+  .right-col > section { margin-bottom: 0; }
+
+  /* Header */
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--pink); margin-bottom: 18px; }
+  .title-block h1 { font-size: 24px; font-weight: 800; color: var(--neutral-900); letter-spacing: -0.4px; }
+  .title-block .subtitle { font-size: 13px; color: var(--neutral-700); margin-top: 4px; font-weight: 500; }
+  .title-block .totals { font-size: 14px; color: var(--neutral-700); margin-top: 8px; font-weight: 500; letter-spacing: 0.2px; }
+  .title-block .totals strong { color: var(--pink-dark); font-weight: 700; font-size: 16px; }
+  .stamp { text-align: right; }
+  .stamp .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--neutral-500); }
+  .stamp .date  { font-size: 14px; font-weight: 600; color: var(--secondary); margin-top: 3px; }
+  .stamp .src   { font-size: 11px; color: var(--neutral-500); margin-top: 4px; }
+
+  /* TL;DR */
+  .tldr { background: var(--pink-light); border-left: 4px solid var(--pink); padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 13.5px; line-height: 1.5; color: var(--secondary); }
+  .tldr strong { color: var(--pink-dark); font-weight: 700; }
+
+  /* KPI band */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: white; border: 1px solid var(--neutral-300); border-radius: 10px; padding: 14px 16px 12px; }
+  .kpi.repeat { background: var(--negative-bg); border-color: #FCA5A5; }
+  .kpi .lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--neutral-500); }
+  .kpi .val { font-size: 34px; font-weight: 800; line-height: 1; margin-top: 6px; color: var(--neutral-900); letter-spacing: -1px; }
+  .kpi.repeat .val { color: var(--negative); }
+  .kpi .sub { font-size: 11px; color: var(--neutral-700); margin-top: 5px; }
+
+  /* Section */
+  section { margin-bottom: 20px; }
+  h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--secondary); margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--neutral-300); }
+  h2 .count { color: var(--pink); margin-left: 4px; }
+
+  /* Repeat offenders table */
+  table { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--neutral-300); border-radius: 10px; overflow: hidden; }
+  thead th { background: var(--neutral-100); padding: 10px 14px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--neutral-700); }
+  tbody td { padding: 11px 14px; border-top: 1px solid var(--neutral-300); font-size: 13px; }
+  tbody tr.tobeexit td { background: #FFF5F2; }
+  td.pcount { font-weight: 700; font-size: 16px; width: 1%; white-space: nowrap; color: var(--negative); }
+  td.partner { font-weight: 600; }
+  td.acct { font-family: ui-monospace, monospace; font-size: 11px; color: var(--neutral-500); width: 1%; white-space: nowrap; }
+  td.status { width: 1%; white-space: nowrap; }
+
+  /* Status pills */
+  .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; white-space: nowrap; letter-spacing: 0.2px; }
+  .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .pill.exited  { background: var(--positive-bg); color: var(--positive); }
+  .pill.process { background: var(--warning-bg); color: var(--warning); }
+  .pill.tobe    { background: var(--negative-bg); color: var(--negative); }
+  .state-code { display: inline-block; margin-left: 6px; padding: 2px 7px; font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; color: var(--secondary); background: var(--neutral-100); border-radius: 4px; letter-spacing: 0.4px; vertical-align: middle; }
+
+  /* 2-recovery list */
+  .watchlist { background: white; border: 1px solid var(--neutral-300); border-radius: 10px; padding: 16px 18px; }
+  .watchlist .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .watchlist .name { background: var(--neutral-100); border: 1px solid var(--neutral-300); border-radius: 16px; padding: 4px 12px; font-size: 12px; font-weight: 500; color: var(--secondary); }
+  .watchlist p { font-size: 12px; color: var(--neutral-700); }
+
+  /* Action box */
+  .actions { background: var(--secondary); color: var(--white); border-radius: 10px; padding: 14px 18px; }
+  .actions h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--pink-soft); margin-bottom: 8px; }
+  .actions ol { padding-left: 20px; font-size: 12.5px; line-height: 1.6; color: var(--white); }
+  .actions ol li { margin-bottom: 4px; }
+  .actions strong { color: var(--pink-soft); }
+
+  footer { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--neutral-300); font-size: 10.5px; color: var(--neutral-500); display: flex; justify-content: space-between; }
+
+  /* Print: A4 portrait — collapse two-col body into single column for the narrower page */
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    body { background: white; }
+    .page { max-width: none; padding: 0; }
+    .body-grid { grid-template-columns: 1fr; gap: 14px; }
+    section, .body-grid > section, .right-col > section { page-break-inside: avoid; }
+    header { margin-bottom: 12px; padding-bottom: 10px; }
+    .kpi-grid { margin-bottom: 14px; }
+    .tldr { margin-bottom: 12px; }
+  }
+
+  /* Narrow viewport (under 900px): collapse two-col body to single column */
+  @media (max-width: 900px) {
+    .body-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="title-block">
+      <h1>Disintermediation — Partner Actions</h1>
+      <div class="subtitle">What actions are we taking on partners caught for disintermediation?</div>
+      <div class="totals"><strong>88</strong> recoveries · <strong>₹1,76,000</strong> total</div>
+    </div>
+    <div class="stamp">
+      <div class="label">As of</div>
+      <div class="date">30 Apr 2026</div>
+      <div class="src">Source: B1Cases breach tracker</div>
+    </div>
+  </header>
+
+  <!-- TL;DR -->
+  <div class="tldr">
+    <strong>61 partners</strong> have been hit with at least one recovery for disintermediation. <strong>7 are repeat offenders (3+ recoveries)</strong> — <strong>5 are under exit process</strong>, and <strong>2 still need to be moved into the exit pipeline</strong>.
+  </div>
+
+  <!-- KPI band -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Partners Acted On</div>
+      <div class="val">61</div>
+      <div class="sub">at least one recovery applied</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">2 Recoveries</div>
+      <div class="val">8</div>
+      <div class="sub">on watchlist — one strike from escalation</div>
+    </div>
+    <div class="kpi repeat">
+      <div class="lbl">3+ Recoveries</div>
+      <div class="val">7</div>
+      <div class="sub">repeat offenders — exit candidates</div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+
+  <!-- Section 1: Repeat offenders -->
+  <section>
+    <h2>Repeat Offenders <span class="count">— 7 partners</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px">Recoveries</th>
+          <th>Partner</th>
+          <th>Exit Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="pcount">5</td>
+          <td class="partner">Dharmendra Kumar</td>
+          <td class="status"><span class="pill process">Under Exit Process</span><span class="state-code">S2</span></td>
+        </tr>
+        <tr class="tobeexit">
+          <td class="pcount">5</td>
+          <td class="partner">ULTRA NET-South Delhi</td>
+          <td class="status"><span class="pill tobe">To be Exited</span></td>
+        </tr>
+        <tr>
+          <td class="pcount">4</td>
+          <td class="partner">Achievers Broadband Services Pvt Ltd</td>
+          <td class="status"><span class="pill process">Under Exit Process</span><span class="state-code">S4</span></td>
+        </tr>
+        <tr>
+          <td class="pcount">3</td>
+          <td class="partner">E24 Cable Network</td>
+          <td class="status"><span class="pill process">Under Exit Process</span><span class="state-code">S2</span></td>
+        </tr>
+        <tr>
+          <td class="pcount">3</td>
+          <td class="partner">Om Sai Broadband East</td>
+          <td class="status"><span class="pill process">Under Exit Process</span><span class="state-code">S4</span></td>
+        </tr>
+        <tr>
+          <td class="pcount">3</td>
+          <td class="partner">Shiva Cable Network Bareilly</td>
+          <td class="status"><span class="pill process">Under Exit Process</span><span class="state-code">S2</span></td>
+        </tr>
+        <tr class="tobeexit">
+          <td class="pcount">3</td>
+          <td class="partner">Tushar Cable</td>
+          <td class="status"><span class="pill tobe">To be Exited</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Right column: Watchlist + Actions stacked -->
+  <div class="right-col">
+    <!-- Section 2: 2-recovery watchlist -->
+    <section>
+      <h2>Watchlist — 2 Recoveries <span class="count">— 8 partners</span></h2>
+      <div class="watchlist">
+        <p>One more case bumps these into the repeat offender tier.</p>
+        <div class="row">
+          <span class="name">ATM Network</span>
+          <span class="name">MGN Network</span>
+          <span class="name">Net Core</span>
+          <span class="name">Nishu Broadband</span>
+          <span class="name">Priyanka infosolution</span>
+          <span class="name">Sameer Alam</span>
+          <span class="name">Yavi Net Cable TV</span>
+          <span class="name">Zee Cable Network II</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action items -->
+    <section>
+      <div class="actions">
+        <h3>Next Actions</h3>
+        <ol>
+          <li>Move <strong>ULTRA NET-South Delhi</strong> and <strong>Tushar Cable</strong> from "To be Exited" → Exit Process this week.</li>
+          <li>Add <strong>Declined shared-number calling</strong> as an additional disintermediation input signal.</li>
+          <li>Sync Routing and Wallet freeze with OS expectations.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  </div><!-- /body-grid -->
+
+  <footer>
+    <span>Methodology: Recovery applied = penalty_state ∈ {uploaded, email_sent}, deduped per (partner, customer mobile). Exit status from Exit Dashboard.</span>
+  </footer>
+</div>
+</body>
+</html>
